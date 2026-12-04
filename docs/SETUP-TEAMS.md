@@ -23,6 +23,7 @@ What the manifest declares (`teams/manifest.template.json`):
 | RSC `LiveShareSession.ReadWrite.Chat` / `.Group` | Needed by Live Share to sync the game in meetings (private and channel meetings) |
 | RSC `MeetingStage.Write.Chat` / `ChannelMeetingStage.Write.Group` | Needed for **Share to stage** |
 | `validDomains` | Your hosting domain |
+| `manifestVersion` 1.25 + `supportsChannelFeatures: tier1` | Required by Teams for new uploads (support for shared and private channels). The game doesn't depend on channel membership or files, so tier 1 needs no other changes. |
 
 ## 2. Upload the app
 
@@ -69,4 +70,5 @@ Then upload the resulting zip as described above. Remember to repackage it with 
 | "Couldn't connect" in a meeting | Make sure the app was opened **inside a meeting** (side panel or stage), not as a personal app. Check the RSC permissions are in the manifest. |
 | App shows a blank page | The hostname in the package must exactly match the deployed site. Check `validDomains` and that the site loads in a browser. |
 | Can't share to stage | Only presenters and organizers can share. Use the side-panel button or the Teams share icon. |
+| Upload error: *include `supportsChannelFeatures=tier1`* | You're using a package built before this fix. Pull the latest code and run `npm run package:teams` again. |
 | Players see different screens after an update | Ask everyone to close and reopen the app so all clients run the same version. |
