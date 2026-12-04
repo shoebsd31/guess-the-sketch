@@ -27,7 +27,7 @@ More: [word choice](docs/screenshots/choose-word.png) · [turn results](docs/scr
 
 ## Quick start (local, no Teams needed)
 
-Requires **Node.js 22.12 or newer**.
+Requires **Node.js 26** (LTS). With nvm, run `nvm use` (the version is pinned in `.nvmrc`).
 
 ```bash
 npm install
