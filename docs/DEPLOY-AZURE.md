@@ -13,7 +13,7 @@ The **Free** plan of Azure Static Web Apps (SWA) is enough.
 3. In GitHub, go to **Settings → Secrets and variables → Actions → New repository secret**:
    - Name: `AZURE_STATIC_WEB_APPS_API_TOKEN`
    - Value: the token
-4. Push to `main` (or run the **Deploy to Azure Static Web Apps** workflow manually).
+4. Push to `master` (or run the **Deploy to Azure Static Web Apps** workflow manually).
    The workflow in `.github/workflows/azure-static-web-apps.yml` runs the tests, builds and uploads `dist/`.
 5. Note the site URL shown on the resource's **Overview** page, e.g. `https://gentle-sea-0a1b2c3.azurestaticapps.net`.
 
