@@ -6,3 +6,4 @@ teams/build
 test-results
 playwright-report
 teams/.app-id
+*.tsbuildinfo
