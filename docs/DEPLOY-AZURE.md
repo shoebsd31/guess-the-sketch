@@ -45,9 +45,9 @@ or upload it once for everyone in the Teams admin center (see [SETUP-TEAMS.md](S
    - **Plan type:** Free
    - **Deployment source:** *Other* (the workflow in this repo does the build)
 2. Open the new resource and select **Manage deployment token**, then copy the token.
-3. In GitHub, go to **Settings → Secrets and variables → Actions → New repository secret**:
-   - Name: `AZURE_STATIC_WEB_APPS_API_TOKEN`
-   - Value: the token
+3. In GitHub, store the token as an **environment secret** of a `production` environment that only `master` can use:
+   **Settings → Environments → production → Environment secrets**, with the name `AZURE_STATIC_WEB_APPS_API_TOKEN`.
+   [REPO-SETTINGS.md](REPO-SETTINGS.md#3-keep-the-deployment-token-in-a-protected-environment) has the exact steps.
 4. Push to `master` (or run the **Deploy to Azure Static Web Apps** workflow manually).
    The workflow in `.github/workflows/azure-static-web-apps.yml` runs the tests, builds and uploads `dist/`.
 5. Note the site URL shown on the resource's **Overview** page, e.g. `https://gentle-sea-0a1b2c3.azurestaticapps.net`.
@@ -55,9 +55,9 @@ or upload it once for everyone in the Teams admin center (see [SETUP-TEAMS.md](S
 > **Connected the repo with Deployment source: GitHub instead?** Azure then commits its own
 > `azure-static-web-apps-<name>.yml` workflow and a secret `AZURE_STATIC_WEB_APPS_API_TOKEN_<NAME>`.
 > Azure's workflow fails here, because its Oryx builder doesn't support Node 26. Delete that file and
-> keep this repo's workflow. It already reads the secret Azure created for this repo's site
-> (`AZURE_STATIC_WEB_APPS_API_TOKEN_ICY_STONE_0215EB810`). For a different site, add a secret named
-> `AZURE_STATIC_WEB_APPS_API_TOKEN` with that site's deployment token.
+> keep this repo's workflow. Azure's secret is a *repository* secret, so move the token into the `production`
+> environment as described in [REPO-SETTINGS.md](REPO-SETTINGS.md#3-keep-the-deployment-token-in-a-protected-environment).
+> Until you do, the workflow falls back to `AZURE_STATIC_WEB_APPS_API_TOKEN_ICY_STONE_0215EB810`.
 
 ## Option C: Azure CLI (manual deploy)
 

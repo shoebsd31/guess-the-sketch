@@ -86,7 +86,17 @@ src/
   teams/       Teams SDK helpers (lazy-loaded), tab config page
 teams/         manifest template + icons
 scripts/       package-teams.mjs
-docs/          PLAN.md, DEPLOY-AZURE.md, SETUP-TEAMS.md
+docs/          PLAN.md, DEPLOY-AZURE.md, SETUP-TEAMS.md, REPO-SETTINGS.md
 ```
 
 See [docs/PLAN.md](docs/PLAN.md) for the architecture and design decisions.
+
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks and the pull request process.
+`master` is protected: changes go in through reviewed pull requests with passing checks.
+Report security problems privately, as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)

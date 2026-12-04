@@ -1,0 +1,38 @@
+# Checks every pull request (including from forks): type check, unit tests, production build and
+# Teams package. Uses no secrets and a read-only token, so it's safe for outside contributions.
+# The job name "build-and-test" is the required status check for master (docs/REPO-SETTINGS.md).
+name: CI
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches-ignore: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - name: Type check
+        run: npx tsc -b
+      - run: npm test
+      - run: npm run build
+      - name: Teams package builds
+        run: node scripts/package-teams.mjs --host example.azurestaticapps.net --id 00000000-0000-4000-8000-000000000000

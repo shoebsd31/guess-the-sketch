@@ -1,7 +1,12 @@
-# Builds the app (Node version from .nvmrc), runs the tests and deploys dist/ to Azure Static Web Apps.
-# The deployment token is read from the secret Azure created when the repo was connected
-# (AZURE_STATIC_WEB_APPS_API_TOKEN_ICY_STONE_0215EB810), or from AZURE_STATIC_WEB_APPS_API_TOKEN
-# if you set one yourself (see docs/DEPLOY-AZURE.md).
+# Deploys master to Azure Static Web Apps.
+#
+# Security:
+# - Runs only on pushes to master in this repository (never for forks or pull requests).
+# - The deployment token is an environment secret of the "production" environment, which only
+#   the master branch may use (Settings → Environments → production → Deployment branches).
+# - The workflow token is read-only.
+#
+# Setup: docs/REPO-SETTINGS.md (environment + secret) and docs/DEPLOY-AZURE.md (Azure).
 # Azure's own generated workflow isn't used: its Oryx builder doesn't support Node 26.
 name: Deploy to Azure Static Web Apps
 
@@ -10,11 +15,22 @@ on:
     branches: [master]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 jobs:
   build_and_deploy:
+    if: github.repository == 'shoebsd31/guess-the-sketch' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    environment: production
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
@@ -25,10 +41,12 @@ jobs:
       - name: Check deployment token
         id: token
         env:
-          TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_ICY_STONE_0215EB810 || secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          # The environment secret is preferred. The old repository-level secret Azure created is only
+          # a fallback until it's moved (see docs/REPO-SETTINGS.md); delete it afterwards.
+          TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN || secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_ICY_STONE_0215EB810 }}
         run: |
           if [ -z "$TOKEN" ]; then
-            echo "::warning::No Static Web Apps deployment token secret is set. Skipping deploy (see docs/DEPLOY-AZURE.md)."
+            echo "::warning::No Static Web Apps deployment token secret is set. Skipping deploy (see docs/REPO-SETTINGS.md)."
             echo "present=false" >> "$GITHUB_OUTPUT"
           else
             echo "present=true" >> "$GITHUB_OUTPUT"
@@ -37,7 +55,7 @@ jobs:
         if: steps.token.outputs.present == 'true'
         uses: Azure/static-web-apps-deploy@v1
         with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_ICY_STONE_0215EB810 || secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN || secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_ICY_STONE_0215EB810 }}
           action: upload
           app_location: dist
           skip_app_build: true
