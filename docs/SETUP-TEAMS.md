@@ -1,5 +1,8 @@
 # Set up the Teams app
 
+> **On Windows?** `scripts/deploy.ps1` does sections 1 and 2 for you (and the Azure deployment).
+> See [DEPLOY-AZURE.md](DEPLOY-AZURE.md#option-a-one-script-windows-powershell).
+
 ## 1. Build the app package
 
 Use the hostname of your deployed site (see [DEPLOY-AZURE.md](DEPLOY-AZURE.md)):

@@ -45,8 +45,19 @@ npm start          # starts the local Fluid server (tinylicious :7070) + the app
 | `npm run test:e2e` | Multiplayer browser tests (3–4 players: full game, late join, drawer/host leaving) |
 | `npm run build` | Production build to `dist/` |
 | `npm run package:teams -- --host <your-host>` | Builds the Teams app package `teams/build/guess-the-sketch.zip` |
+| `npm run deploy` | **Windows:** deploys to Azure and installs the app in Teams in one go (see below) |
 
 ## Put it in Teams
+
+**Quickest (Windows):** one script creates the Azure site, uploads the game, builds the Teams package and installs it for you:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1     # or: npm run deploy
+```
+
+It's safe to run again after code changes. See [docs/DEPLOY-AZURE.md](docs/DEPLOY-AZURE.md#option-a-one-script-windows-powershell) for its options.
+
+**Step by step:**
 
 1. **Deploy** the static site to Azure: see [docs/DEPLOY-AZURE.md](docs/DEPLOY-AZURE.md).
 2. **Package and upload** the Teams app: see [docs/SETUP-TEAMS.md](docs/SETUP-TEAMS.md).

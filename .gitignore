@@ -7,3 +7,4 @@ test-results
 playwright-report
 teams/.app-id
 *.tsbuildinfo
+teams/.deploy-state.json

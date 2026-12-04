@@ -13,6 +13,7 @@
     "test": "vitest run",
     "typecheck": "tsc -b",
     "package:teams": "node scripts/package-teams.mjs",
+    "deploy": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy.ps1",
     "test:e2e": "start-server-and-test start:server 7070 dev http://localhost:3000 e2e:run",
     "e2e:run": "node tests/e2e/run.mjs"
   },
