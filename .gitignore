@@ -1,0 +1,9 @@
+node_modules
+dist
+teams/build
+*.local
+.DS_Store
+test-results
+playwright-report
+teams/.app-id
+*.tsbuildinfo

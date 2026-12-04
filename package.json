@@ -1,0 +1,52 @@
+{
+  "name": "guess-the-sketch",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A real-time multiplayer drawing & guessing game for Microsoft Teams meetings, powered by Live Share.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start:server": "tinylicious",
+    "start": "start-server-and-test start:server 7070 dev",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc -b",
+    "package:teams": "node scripts/package-teams.mjs",
+    "test:e2e": "start-server-and-test start:server 7070 dev http://localhost:3000 e2e:run",
+    "e2e:run": "node tests/e2e/run.mjs"
+  },
+  "dependencies": {
+    "@fluentui/react-components": "^9.75.3",
+    "@fluentui/react-icons": "^2.0.347",
+    "@fluidframework/azure-client": "^1.2.0",
+    "@microsoft/live-share": "^1.4.3",
+    "@microsoft/teams-js": "^2.60.0",
+    "fluid-framework": "^1.4.0",
+    "framer-motion": "^14.14.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@fluidframework/test-client-utils": "^1.4.0",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.1",
+    "fflate": "^0.8.3",
+    "playwright": "1.63.0",
+    "start-server-and-test": "^3.0.13",
+    "tinylicious": "^7.0.1",
+    "typescript": "5.6",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "axios": "^0.36.0",
+    "uuid": "^11.1.1",
+    "ws": "^8.23.1",
+    "opossum": "^10.0.0"
+  },
+  "engines": {
+    "node": ">=26.0.0"
+  }
+}
