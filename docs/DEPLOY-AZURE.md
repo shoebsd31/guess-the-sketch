@@ -52,6 +52,13 @@ or upload it once for everyone in the Teams admin center (see [SETUP-TEAMS.md](S
    The workflow in `.github/workflows/azure-static-web-apps.yml` runs the tests, builds and uploads `dist/`.
 5. Note the site URL shown on the resource's **Overview** page, e.g. `https://gentle-sea-0a1b2c3.azurestaticapps.net`.
 
+> **Connected the repo with Deployment source: GitHub instead?** Azure then commits its own
+> `azure-static-web-apps-<name>.yml` workflow and a secret `AZURE_STATIC_WEB_APPS_API_TOKEN_<NAME>`.
+> Azure's workflow fails here, because its Oryx builder doesn't support Node 26. Delete that file and
+> keep this repo's workflow. It already reads the secret Azure created for this repo's site
+> (`AZURE_STATIC_WEB_APPS_API_TOKEN_ICY_STONE_0215EB810`). For a different site, add a secret named
+> `AZURE_STATIC_WEB_APPS_API_TOKEN` with that site's deployment token.
+
 ## Option C: Azure CLI (manual deploy)
 
 ```bash
