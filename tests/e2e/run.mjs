@@ -128,7 +128,7 @@ async function edgeCases() {
   await A.waitForSelector('[data-testid=start-btn]:not([disabled])', { timeout: 20000 });
   await A.waitForFunction(() => document.querySelectorAll('[data-testid=lobby-player]').length === 3);
   await A.click('[data-testid=start-btn]');
-  const findDrawer = async (ps) => { for (let i = 0; i < 60; i++) { for (const p of ps) if (await p.locator('[data-testid=word-option]').count()) return p; await ps[0].waitForTimeout(250); } };
+  const findDrawer = async (ps, tries = 60) => { for (let i = 0; i < tries; i++) { for (const p of ps) if (await p.locator('[data-testid=word-option]').count()) return p; await ps[0].waitForTimeout(250); } };
   let d = await findDrawer([A, B, C]);
   console.log('    drawer', d._n);
   await d.locator('[data-testid=word-option]').nth(1).click();
@@ -159,7 +159,9 @@ async function edgeCases() {
   // Host leaves → someone else becomes host and game continues
   let remaining = others;
   if (!wasHost) { await A._ctx.close(); remaining = others.filter(p => p !== A); console.log('    closed host Alice'); }
-  const next = await findDrawer(remaining);
+  // An abruptly closed client is marked offline by Live Share presence after up to ~20 s,
+  // then the new host takes over, so allow up to 45 s here.
+  const next = await findDrawer(remaining, 180);
   assert(!!next, `game continues with new drawer ${next && next._n} after host/drawer left`);
   let hostCount = 0;
   for (let i = 0; i < 80 && hostCount === 0; i++) {

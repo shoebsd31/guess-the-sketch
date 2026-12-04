@@ -7,11 +7,11 @@
  * Output: teams/build/guess-the-sketch.zip (upload it in Teams → Apps → Manage your apps → Upload an app).
  * The app id is saved to teams/.app-id so updates keep the same identity.
  */
-import { createWriteStream, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
-import { ZipArchive } from "archiver";
+import { strToU8, zipSync } from "fflate";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const teamsDir = join(root, "teams");
@@ -38,14 +38,17 @@ const outDir = join(teamsDir, "build");
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "manifest.json"), manifest);
 const outZip = join(outDir, "guess-the-sketch.zip");
-const zip = new ZipArchive({ zlib: { level: 9 } });
-const stream = createWriteStream(outZip);
-zip.pipe(stream);
-zip.append(manifest, { name: "manifest.json" });
-zip.file(join(teamsDir, "color.png"), { name: "color.png" });
-zip.file(join(teamsDir, "outline.png"), { name: "outline.png" });
-await zip.finalize();
-await new Promise((r) => stream.on("close", r));
+writeFileSync(
+  outZip,
+  zipSync(
+    {
+      "manifest.json": strToU8(manifest),
+      "color.png": readFileSync(join(teamsDir, "color.png")),
+      "outline.png": readFileSync(join(teamsDir, "outline.png")),
+    },
+    { level: 9 },
+  ),
+);
 console.log(`✔ Teams app package created: ${outZip}`);
 console.log(`  host:   https://${host}`);
 console.log(`  app id: ${appId}`);

@@ -27,6 +27,8 @@ More: [word choice](docs/screenshots/choose-word.png) · [turn results](docs/scr
 
 ## Quick start (local, no Teams needed)
 
+Requires **Node.js 22.12 or newer**.
+
 ```bash
 npm install
 npm start          # starts the local Fluid server (tinylicious :7070) + the app (:3000)
