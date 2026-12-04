@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "1.0.0",
+  "id": "{{APP_ID}}",
+  "developer": {
+    "name": "{{DEVELOPER_NAME}}",
+    "websiteUrl": "https://{{HOSTNAME}}",
+    "privacyUrl": "https://{{HOSTNAME}}/privacy.html",
+    "termsOfUseUrl": "https://{{HOSTNAME}}/terms.html"
+  },
+  "name": {
+    "short": "Guess the Sketch",
+    "full": "Guess the Sketch: draw & guess with your team"
+  },
+  "description": {
+    "short": "A real-time drawing and guessing game for Teams meetings.",
+    "full": "One player draws a secret word, and everyone else races to guess it in chat. Faster guesses score more points. Play together in the meeting side panel or share it to the stage for the whole meeting. Includes built-in word categories, custom words, letter hints and drawing tools (brush, colors, eraser, fill, undo and redo)."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#5B5FC7",
+  "configurableTabs": [
+    {
+      "configurationUrl": "https://{{HOSTNAME}}/?view=config&inTeams=1",
+      "canUpdateConfiguration": false,
+      "scopes": ["groupChat", "team"],
+      "context": ["meetingSidePanel", "meetingStage", "meetingChatTab", "meetingDetailsTab"]
+    }
+  ],
+  "permissions": ["identity"],
+  "validDomains": ["{{HOSTNAME}}"],
+  "authorization": {
+    "permissions": {
+      "resourceSpecific": [
+        { "name": "LiveShareSession.ReadWrite.Chat", "type": "Delegated" },
+        { "name": "LiveShareSession.ReadWrite.Group", "type": "Delegated" },
+        { "name": "MeetingStage.Write.Chat", "type": "Delegated" },
+        { "name": "ChannelMeetingStage.Write.Group", "type": "Delegated" }
+      ]
+    }
+  }
+}
