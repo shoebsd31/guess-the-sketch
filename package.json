@@ -20,7 +20,7 @@
   "dependencies": {
     "@fluentui/react-components": "^9.75.3",
     "@fluentui/react-icons": "^2.0.347",
-    "@fluidframework/azure-client": "^1.2.0",
+    "@fluidframework/azure-client": "^3.15.0",
     "@microsoft/live-share": "^1.4.3",
     "@microsoft/teams-js": "^2.60.0",
     "fluid-framework": "^1.4.0",
