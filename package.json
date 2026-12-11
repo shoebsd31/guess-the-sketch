@@ -26,12 +26,12 @@
     "fluid-framework": "^1.4.0",
     "framer-motion": "^14.14.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@fluidframework/test-client-utils": "^1.4.0",
     "@types/react": "^18.3.32",
-    "@types/react-dom": "^18.3.7",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "fflate": "^0.8.3",
     "playwright": "1.63.0",
