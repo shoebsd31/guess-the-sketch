@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@fluentui/react-components": "^9.75.3",
-    "@fluentui/react-icons": "^2.0.347",
+    "@fluentui/react-icons": "^2.0.348",
     "@fluidframework/azure-client": "^1.2.0",
     "@microsoft/live-share": "^1.4.3",
     "@microsoft/teams-js": "^2.60.0",
@@ -33,12 +33,12 @@
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^6.3.1",
-    "fflate": "^0.8.3",
-    "playwright": "1.63.0",
+    "fflate": "^0.8.4",
+    "playwright": "1.66.0",
     "start-server-and-test": "^3.0.13",
     "tinylicious": "^7.0.1",
     "typescript": "5.6",
-    "vite": "^8.4.1",
+    "vite": "^8.4.3",
     "vitest": "^5.1.2"
   },
   "overrides": {
